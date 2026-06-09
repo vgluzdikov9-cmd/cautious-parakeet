@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>QR-код на топливо</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#f4f5f7;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:0 auto;
+}
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.section-title{
+    color:#7b8593;
+    font-size:15px;
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.main-title{
+    font-size:42px;
+    font-weight:800;
+    color:#14213d;
+    line-height:1.1;
+    margin-bottom:30px;
+}
+
+.line{
+    height:1px;
+    background:#e5e7eb;
+    margin:24px 0;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.label{
+    color:#6b7280;
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.value{
+    font-size:22px;
+    font-weight:800;
+    color:#14213d;
+}
+
+.qr-wrapper{
+    margin-top:25px;
+    padding:20px;
+    border:1px solid #e5e7eb;
+    border-radius:18px;
+    text-align:center;
+}
+
+#qrcode{
+    display:flex;
+    justify-content:center;
+}
+
+.worktime{
+    font-size:20px;
+    font-weight:800;
+    color:#14213d;
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#dff7e8;
+    color:#198754;
+    padding:14px 18px;
+    border-radius:14px;
+    font-weight:700;
+    margin-top:8px;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    background:#198754;
+    border-radius:50%;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    color:#9ca3af;
+    font-size:12px;
+}
+
+@media(max-width:480px){
+
+.main-title{
+    font-size:32px;
+}
+
+.value{
+    font-size:20px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="section-title">
+Топливо
+</div>
+
+<div class="main-title">
+QR-код на топливо
+</div>
+
+<div class="line"></div>
+
+<div class="info-grid">
+
+<div>
+<div class="label">ГОСНОМЕР</div>
+<div class="value">A713ТН92</div>
+</div>
+
+<div>
+<div class="label">ВИД ТОПЛИВА</div>
+<div class="value">А95+</div>
+</div>
+
+</div>
+
+<div class="qr-wrapper">
+<div id="qrcode"></div>
+</div>
+
+<div class="line"></div>
+
+<div class="label">
+ВРЕМЯ РАБОТЫ ЗАПРАВОК
+</div>
+
+<div class="worktime">
+с 09:00 до 21:00
+</div>
+
+<br>
+
+<div class="label">
+СОСТОЯНИЕ
+</div>
+
+<div class="status">
+<div class="dot"></div>
+Доступен к использованию
+</div>
+
+<div class="footer">
+Система учета топлива
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+
+new QRCode(document.getElementById("qrcode"),{
+    text:"https://example.com/fuel?id=A713ТН92",
+    width:280,
+    height:280,
+    correctLevel:QRCode.CorrectLevel.H
+});
+
+</script>
+
+</body>
+</html>
